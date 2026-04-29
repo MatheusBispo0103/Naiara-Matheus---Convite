@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Respostas - Naiara & Matheus</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Josefin+Sans:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Josefin Sans', sans-serif; background-color: #FCFAF7; color: #2D4233; }
+        .serif { font-family: 'Cormorant Garamond', serif; }
+        .card { background: white; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.05); }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+    <div class="max-w-4xl mx-auto">
+        <header class="mb-8 flex justify-between items-center">
+            <div>
+                <h1 class="serif text-4xl font-bold">Painel de Respostas</h1>
+                <p class="text-gray-500">Acompanhe as confirmações do casamento</p>
+            </div>
+            <div class="bg-white p-3 rounded-lg shadow-sm border border-gray-100">
+                <p class="text-xs uppercase tracking-widest text-gray-400">Total de Respostas</p>
+                <p id="totalCount" class="text-2xl font-bold">--</p>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+            <div class="card p-6 border-l-4 border-green-500">
+                <div class="flex items-center gap-3 mb-2">
+                    <i data-lucide="check-circle" class="text-green-500"></i>
+                    <h2 class="font-semibold">Confirmados</h2>
+                </div>
+                <p id="confirmedCount" class="text-3xl font-bold">--</p>
+            </div>
+            <div class="card p-6 border-l-4 border-red-400">
+                <div class="flex items-center gap-3 mb-2">
+                    <i data-lucide="x-circle" class="text-red-400"></i>
+                    <h2 class="font-semibold">Não Comparecerão</h2>
+                </div>
+                <p id="declinedCount" class="text-3xl font-bold">--</p>
+            </div>
+        </div>
+
+        <div class="card overflow-hidden">
+            <div class="p-6 border-b border-gray-100 flex justify-between items-center">
+                <h2 class="font-semibold text-lg">Lista de Convidados</h2>
+                <button onclick="window.open('https://formspree.io/forms/mkokddky/submissions', '_blank')" class="text-sm bg-gray-100 hover:bg-gray-200 px-4 py-2 rounded-md transition-colors">
+                    Ver no Formspree
+                </button>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-left">
+                    <thead class="bg-gray-50 text-gray-500 text-sm uppercase">
+                        <tr>
+                            <th class="px-6 py-4 font-medium">Nome</th>
+                            <th class="px-6 py-4 font-medium">Status</th>
+                            <th class="px-6 py-4 font-medium">Data</th>
+                        </tr>
+                    </thead>
+                    <tbody id="submissionsTable" class="divide-y divide-gray-100">
+                        <!-- As respostas aparecerão aqui se integradas via API, 
+                             mas por padrão o Formspree protege os dados. 
+                             Este painel serve como guia. -->
+                        <tr>
+                            <td colspan="3" class="px-6 py-12 text-center text-gray-400">
+                                <i data-lucide="info" class="mx-auto mb-2 opacity-20"></i>
+                                <p>Para visualizar as respostas em tempo real, acesse sua conta no <a href="https://formspree.io" class="text-blue-500 underline">Formspree</a>.</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <footer class="mt-12 text-center text-gray-400 text-sm">
+            <p>Sistema de RSVP - Naiara & Matheus</p>
+        </footer>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        
+        // Nota: Para exibir os dados aqui automaticamente, seria necessário usar a API do Formspree (pago)
+        // ou uma solução como Google Sheets. Como o usuário quer algo simples para GitHub, 
+        // o Formspree é a melhor recomendação gratuita.
+    </script>
+</body>
+</html>
